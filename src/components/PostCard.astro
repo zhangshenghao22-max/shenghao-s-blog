@@ -7,11 +7,11 @@ const { diary, featured = false } = Astro.props;
 const { title, pubDate, cover, coverAlt, description } = diary.data;
 ---
 
-<article class:list={["diary-card", { "diary-card--featured": featured }]}>
-  {cover && <a class="diary-card__media" href={getDiaryUrl(diary)} aria-label={`阅读《${title}》`}><img src={cover} alt={coverAlt ?? ''} loading={featured ? 'eager' : 'lazy'} /></a>}
+<a class:list={["diary-card", { "diary-card--featured": featured }]} href={getDiaryUrl(diary)} aria-label={`阅读《${title}》`}>
+  {cover && <span class="diary-card__media"><img src={cover} alt={coverAlt ?? ''} loading={featured ? 'eager' : 'lazy'} /></span>}
   <div class="diary-card__body">
     <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
-    <h2><a href={getDiaryUrl(diary)}>{title}</a></h2>
+    <h2>{title} <span aria-hidden="true">→</span></h2>
     <p>{description}</p>
   </div>
-</article>
+</a>

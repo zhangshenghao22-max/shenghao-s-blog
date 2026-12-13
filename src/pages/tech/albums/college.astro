@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PostCard from '../../../components/PostCard.astro';
+import { getPublishedDiaries } from '../../../lib/diary';
+const title = '大学竞赛作品';
+const entries = (await getPublishedDiaries('tech')).filter(post => post.data.album === title);
+---
+<BaseLayout title={title}>
+  <section class="page-head section-shell"><h1>{title}</h1></section>
+  <section class="section-shell section-space diary-grid">
+    {entries.map(diary => <PostCard diary={diary} />)}
+    {!entries.length && <div class="empty-letter">暂无作品</div>}
+  </section>
+</BaseLayout>

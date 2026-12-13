@@ -7,6 +7,7 @@ const articles = (section: 'diary' | 'tech') => defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
+    album: z.string().nullish(),
     pubDate: z.coerce.date(),
     cover: z.string().optional(),
     coverAlt: z.string().optional(),

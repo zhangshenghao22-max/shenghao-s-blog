@@ -23,7 +23,6 @@ const { Content } = await render(diary);
       <a class="text-link" href={`/${diary.collection}/`}>← {sectionTitle}</a>
       <time datetime={diary.data.pubDate.toISOString()}>{formatDate(diary.data.pubDate)}</time>
       <h1>{diary.data.title}</h1>
-      <p class="hand article-header__note">{diary.data.description}</p>
     </header>
     {diary.data.cover && (
       <figure class="article-cover reveal">

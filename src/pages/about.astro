@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const animeItems = [
+  { title: '黑色四叶草', href: 'https://www.bilibili.com/bangumi/media/md6422/', image: 'https://cdn.myanimelist.net/images/anime/2/88336l.jpg' },
   {
     title: '罪恶王冠',
     href: 'https://www.bilibili.com/bangumi/media/md1588/',
@@ -60,6 +61,10 @@ const animeItems = [
 ];
 
 const gameItems = [
+  { title: '明日方舟', href: 'https://ak.hypergryph.com/', image: '', mark: '罗德岛' },
+  { title: '明日方舟：终末地', href: 'https://endfield.hypergryph.com/', image: '', mark: '塔卫二' },
+  { title: '幸福工厂', href: 'https://www.satisfactorygame.com/', image: 'https://cdn.cloudflare.steamstatic.com/steam/apps/526870/header.jpg' },
+  { title: '金铲铲之战', href: 'https://jcc.qq.com/', image: '', mark: '弈士' },
   {
     title: '赛博朋克2077',
     href: 'https://www.cyberpunk.net/',
@@ -107,10 +112,7 @@ const steamSearchUrl = `https://steamcommunity.com/search/users/#text=${steamFri
   pageClass="about-page"
 >
   <section class="page-head section-shell reveal">
-    <span class="chapter">CHAPTER 02 / PROFILE</span>
     <h1>纳尼？</h1>
-    <p class="hand page-head__note">早上好，一个喜欢试试看的工科生。</p>
-    <span class="page-head__stamp" aria-hidden="true">SEASIDE ID</span>
   </section>
 
   <section class="profile-grid section-shell section-space" aria-label="个人资料">
@@ -142,31 +144,30 @@ const steamSearchUrl = `https://steamcommunity.com/search/users/#text=${steamFri
     </article>
   </section>
 
-  <section class="section-shell section-space scrapbook" aria-label="喜欢的番剧">
-    <div class="section-heading reveal">
-      <h2>喜欢的番剧</h2>
-    </div>
-    <div class="media-showcase media-showcase--anime">
-      {animeItems.map((item) => (
-        <a class="media-card media-card--anime reveal" href={item.href} target="_blank" rel="noopener noreferrer">
-          <img src={item.image} alt={`${item.title} 封面图`} loading="lazy" referrerpolicy="no-referrer" />
-          <strong>{item.title}</strong>
-        </a>
-      ))}
-    </div>
-  </section>
-
-  <section class="section-shell section-space scrapbook" aria-label="喜欢的游戏">
-    <div class="section-heading reveal">
-      <h2>喜欢的游戏</h2>
-    </div>
-    <div class="media-showcase media-showcase--games">
-      {gameItems.map((item) => (
-        <a class="media-card media-card--game reveal" href={item.href} target="_blank" rel="noopener noreferrer">
-          <img src={item.image} alt={`${item.title} 代表图`} loading="lazy" />
-          <strong>{item.title}</strong>
-        </a>
-      ))}
-    </div>
-  </section>
+  {[
+    { kind: 'anime', name: '喜欢的番剧', title: '就再看一集', items: animeItems },
+    { kind: 'games', name: '喜欢的游戏', title: '打完这局就睡', items: gameItems },
+  ].map(({ kind, name, title, items }) => (
+    <section class="section-shell section-space scrapbook" aria-label={name}>
+      <div class="section-heading reveal"><h2>{title}</h2></div>
+      <div class={`shelf shelf--${kind}`}>
+        {items.map(item => (
+          <a class="shelf-item reveal" href={item.href} target="_blank" rel="noopener noreferrer">
+            <span class="sleeve" aria-hidden="true">
+              <i>{'mark' in item ? item.mark : item.title.slice(0, 2)}</i>
+              {item.image && <img src={item.image} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />}
+            </span>
+            <strong>{item.title}</strong>
+          </a>
+        ))}
+      </div>
+    </section>
+  ))}
 </BaseLayout>
+
+<script>
+  for (const image of document.querySelectorAll<HTMLImageElement>('.sleeve img')) {
+    if (image.complete && !image.naturalWidth) image.remove();
+    else image.addEventListener('error', () => image.remove(), { once: true });
+  }
+</script>

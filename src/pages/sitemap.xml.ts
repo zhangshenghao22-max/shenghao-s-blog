@@ -4,7 +4,7 @@ import { getDiaryUrl, getPublishedDiaries } from '../lib/diary';
 export const GET: APIRoute = async ({ site }) => {
   const origin = site?.origin ?? 'https://www.zhangshenghao.com';
   const articles = [...await getPublishedDiaries(), ...await getPublishedDiaries('tech')];
-  const pages = ['/', '/about/', '/memories/', '/diary/', '/tech/'];
+  const pages = ['/', '/about/', '/memories/', '/diary/', '/tech/', '/tech/albums/college/'];
   const urls: { loc: string; lastmod?: string }[] = [
     ...pages.map((path) => ({ loc: new URL(path, origin).toString() })),
     ...articles.map((entry) => ({

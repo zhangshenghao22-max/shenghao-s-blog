@@ -7,10 +7,7 @@ const diaries = await getPublishedDiaries();
 
 <BaseLayout title="日日不记" description="早上好偶尔写下的日常。" pageClass="diary-page">
   <section class="page-head section-shell reveal">
-    <span class="chapter">CHAPTER 04 / DIARY</span>
     <h1>日日不记</h1>
-    <p class="hand page-head__note">偶尔写下，慢慢收藏。</p>
-    <span class="page-head__stamp" aria-hidden="true">SEASIDE JOURNAL</span>
   </section>
   <section class="section-shell section-space diary-grid" aria-label="日记列表">
     {diaries.length ? diaries.map((diary, index) => (

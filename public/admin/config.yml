@@ -46,6 +46,7 @@ collections:
     editor:
       preview: false
     fields:
+      - { label: 专辑, name: album, widget: select, options: [大学竞赛作品], required: false }
       - { label: 标题, name: title, widget: string }
       - { label: 摘要, name: description, widget: text }
       - { label: 日期, name: pubDate, widget: date, format: YYYY-MM-DD }

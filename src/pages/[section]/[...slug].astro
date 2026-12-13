@@ -12,14 +12,17 @@ export async function getStaticPaths() {
 }
 
 const { diary, previous, next } = Astro.props;
-const sectionTitle = '这是啥？';
+const album = diary.data.album?.trim();
+const parent = album === '大学竞赛作品'
+  ? { label: album, href: '/tech/albums/college/' }
+  : { label: '这是啥？', href: '/tech/' };
 const { Content } = await render(diary);
 ---
 
 <BaseLayout title={diary.data.title} description={diary.data.description} pageClass="article-page">
   <article class="article-shell">
     <header class="article-header reveal">
-      <a class="text-link" href={`/${diary.collection}/`}>← {sectionTitle}</a>
+      <a class="text-link" href={parent.href}>← {parent.label}</a>
       <time datetime={diary.data.pubDate.toISOString()}>{formatDate(diary.data.pubDate)}</time>
       <h1>{diary.data.title}</h1>
     </header>

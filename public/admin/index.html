@@ -15,23 +15,33 @@
         min-height: 100vh;
         background: #071c2c url("/images/summer/hero.jpg") center / cover no-repeat fixed;
       }
-      body::before {
-        content: "";
-        position: fixed;
-        inset: 16px;
-        z-index: 0;
-        pointer-events: none;
-        border: 1px solid rgba(255, 255, 255, .28);
+      #nc-root { margin: 0; padding: 0; }
+      /* Decap 3.12: target component labels, not generated style hashes. */
+      #nc-root:has([class*='ToolbarSectionMain']) header[class*='AppHeader'] { display: none; }
+      #nc-root [class*='ToolbarSubSectionFirst'] [class*='-ToolbarButton-'] {
+        color: #a12932;
+        background: #fff2f3;
+        white-space: nowrap;
       }
-      body::after {
-        content: "";
-        position: fixed;
-        inset: 0;
-        z-index: 0;
-        pointer-events: none;
-        background: linear-gradient(180deg, rgba(3, 15, 27, .55), rgba(3, 15, 27, .72));
+      @media (max-width: 960px) {
+        #nc-root:has([class*='ToolbarSectionMain']),
+        #nc-root :has([class*='ToolbarSectionMain']),
+        #nc-root :has(input[id^='title-field']) {
+          min-width: 0;
+          max-width: 100%;
+          box-sizing: border-box;
+        }
+        #nc-root [class*='ToolbarSectionMeta'] { display: none; }
+        #nc-root [class*='ToolbarSectionMain'] { flex: 1; min-width: 0; }
+        #nc-root [class*='ToolbarContainer']:has([class*='ToolbarSectionMain']) { width: 100%; }
       }
-      #nc-root { position: relative; z-index: 1; min-height: 100vh; padding: 32px; }
+      @media (max-width: 650px) {
+        #nc-root [class*='ToolbarSectionBackLink'] { flex: 0 0 48px; min-width: 0; overflow: hidden; }
+        #nc-root [class*='ToolbarSectionBackLink'] a { white-space: nowrap; min-width: 44px; }
+        #nc-root [class*='ToolbarSectionMain'] > :last-child:not(:first-child) { display: none; }
+        #nc-root [class*='ToolbarSubSectionFirst'] { margin: 0; padding: 0; }
+        #nc-root [class*='ToolbarContainer']:has([class*='ToolbarToggle']) { flex-wrap: wrap; height: auto; }
+      }
     </style>
   </head>
   <body>

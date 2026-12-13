@@ -32,8 +32,11 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 22px); }
 body {
-  margin: 0;
+  display: flex;
+  flex-direction: column;
   min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
   color: #f8fbfc;
   background: #071c2c;
   font-family: var(--font-body);
@@ -58,7 +61,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.
 
 .section-shell { width: min(1200px, calc(100% - 64px)); margin-inline: auto; }
 .scene-section { position: relative; z-index: 2; width: min(1200px, calc(100% - 64px)); margin: 118px auto 0; }
-.site-main { position: relative; z-index: 2; min-height: 54vh; }
+.site-main { position: relative; z-index: 2; flex: 1 0 auto; min-width: 0; }
 .skip-link { position: fixed; left: 16px; top: -100px; z-index: 200; padding: 10px 16px; color: var(--ink); background: #fff; font: 600 11px var(--font-en); letter-spacing: .16em; }
 .skip-link:focus { top: 12px; }
 

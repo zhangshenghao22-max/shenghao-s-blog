@@ -27,7 +27,7 @@ collections:
     fields:
       - { label: 标题, name: title, widget: string }
       - { label: 摘要, name: description, widget: text }
-      - { label: 日期, name: pubDate, widget: date, format: YYYY-MM-DD }
+      - { label: 日期, name: pubDate, widget: datetime, date_format: YYYY-MM-DD, time_format: false, format: YYYY-MM-DD }
       - { label: 封面图, name: cover, widget: image, required: false }
       - { label: 封面说明, name: coverAlt, widget: string, required: false }
       - { label: 标签, name: tags, widget: list, required: false, default: [] }
@@ -49,7 +49,7 @@ collections:
       - { label: 专辑, name: album, widget: select, options: [大学竞赛作品], required: false }
       - { label: 标题, name: title, widget: string }
       - { label: 摘要, name: description, widget: text }
-      - { label: 日期, name: pubDate, widget: date, format: YYYY-MM-DD }
+      - { label: 日期, name: pubDate, widget: datetime, date_format: YYYY-MM-DD, time_format: false, format: YYYY-MM-DD }
       - { label: 封面图, name: cover, widget: image, required: false }
       - { label: 封面说明, name: coverAlt, widget: string, required: false }
       - { label: 标签, name: tags, widget: list, required: false, default: [] }
@@ -69,7 +69,7 @@ collections:
       preview: false
     fields:
       - { label: 标题, name: title, widget: string }
-      - { label: 日期, name: date, widget: date, format: YYYY-MM-DD }
+      - { label: 日期, name: date, widget: datetime, date_format: YYYY-MM-DD, time_format: false, format: YYYY-MM-DD }
       - { label: 介绍, name: description, widget: text }
       - { label: 封面图, name: cover, widget: image, required: false }
       - { label: 封面说明, name: coverAlt, widget: string, required: false }

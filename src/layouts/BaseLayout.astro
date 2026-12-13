@@ -13,7 +13,7 @@ interface Props {
 const siteName = '清夏玖的个人网站';
 const defaultDescription = '清夏玖的个人网站。夏天、海风，和一些不想忘记的事。';
 const { title, description = defaultDescription, pageClass = '' } = Astro.props;
-const pageTitle = title ? `${title} · ${siteName}` : `${siteName} · SEASIDE SUMMER`;
+const pageTitle = title ? `${title} · ${siteName}` : siteName;
 const origin = Astro.site?.origin ?? 'https://www.zhangshenghao.com';
 const canonical = new URL(Astro.url.pathname, origin).toString();
 const ogImage = new URL('/images/og-cover.jpg', origin).toString();
@@ -61,7 +61,6 @@ const theme = pathname.startsWith('/memories')
   </head>
   <body id="top" class={`${pageClass} ${theme}`}>
     <AnimeBackdrop />
-    <div class="page-wipe" aria-hidden="true"><span class="page-wipe__line"></span></div>
     <SiteHeader />
     <main id="content" class="site-main">
       <slot />
@@ -99,7 +98,7 @@ const theme = pathname.startsWith('/memories')
             observer.unobserve(entry.target);
           }
         });
-      }, { threshold: .14, rootMargin: '0px 0px -8% 0px' });
+      }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
       reveals.forEach((item) => observer.observe(item));
     } else {
       reveals.forEach((item) => item.classList.add('is-in'));
@@ -111,46 +110,5 @@ const theme = pathname.startsWith('/memories')
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
-    const hero = document.querySelector('.hero');
-    if (hero) {
-      const media = hero.querySelector('.hero__media');
-      const copy = hero.querySelector('.hero__copy');
-      let target = window.scrollY || 0;
-      let current = target;
-      let frame = 0;
-      const update = () => {
-        frame = 0;
-        current += (target - current) * .12;
-        if (media) media.style.transform = `translate3d(0, ${(current * .16).toFixed(1)}px, 0) scale(1.035)`;
-        if (copy) copy.style.opacity = String(Math.max(0, 1 - current / (window.innerHeight * .86)));
-        if (Math.abs(target - current) > .5) frame = requestAnimationFrame(update);
-      };
-      if (!reduceMotion) {
-        window.addEventListener('scroll', () => {
-          target = window.scrollY || 0;
-          if (!frame) frame = requestAnimationFrame(update);
-        }, { passive: true });
-        hero.addEventListener('pointermove', (event) => {
-          const rect = hero.getBoundingClientRect();
-          hero.style.setProperty('--mx', `${((event.clientX - rect.left) / rect.width * 100).toFixed(1)}%`);
-          hero.style.setProperty('--my', `${((event.clientY - rect.top) / rect.height * 100).toFixed(1)}%`);
-        }, { passive: true });
-      }
-      update();
-    }
-
-    document.addEventListener('click', (event) => {
-      if (reduceMotion || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      const target = event.target instanceof Element ? event.target.closest('a') : null;
-      if (!target || target.target === '_blank' || target.hasAttribute('download')) return;
-      const url = new URL(target.href, window.location.href);
-      if (url.origin !== window.location.origin) return;
-      if (url.pathname === window.location.pathname && (url.hash || url.search === window.location.search)) return;
-      event.preventDefault();
-      document.body.classList.add('is-leaving');
-      window.setTimeout(() => { window.location.href = url.href; }, 520);
-    });
-
-    window.addEventListener('pageshow', () => document.body.classList.remove('is-leaving'));
   })();
 </script>

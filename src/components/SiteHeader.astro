@@ -1,18 +1,12 @@
 ---
 const navItems = [
-  { href: '/', label: '首页', en: 'HOME', index: '01' },
-  { href: '/about/', label: '档案', en: 'PROFILE', index: '02' },
-  { href: '/memories/', label: '记忆', en: 'MEMORY', index: '03' },
-  { href: '/diary/', label: '日志', en: 'LOG', index: '04' },
+  { href: '/', label: '首页' },
+  { href: '/about/', label: '档案' },
+  { href: '/memories/', label: '记忆' },
+  { href: '/diary/', label: '日志' },
 ];
 const pathname = Astro.url.pathname;
 const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href));
-const night = pathname.startsWith('/diary') || pathname.startsWith('/404');
-const weather = night
-  ? { label: '夜', temp: '25°C' }
-  : pathname.startsWith('/memories')
-    ? { label: '晴', temp: '28°C' }
-    : { label: '晴', temp: '30°C' };
 ---
 
 <header class="site-header">
@@ -22,7 +16,6 @@ const weather = night
       <span class="brand__mark" aria-hidden="true"><span>清</span></span>
       <span class="brand__name">
         <b>清夏玖</b>
-        <small>SEASIDE ARCHIVE</small>
       </span>
     </a>
 
@@ -33,17 +26,49 @@ const weather = night
           href={item.href}
           aria-current={isActive(item.href) ? 'page' : undefined}
         >
-          <span class="nav__no">{item.index}</span>
           <span class="nav__cn">{item.label}</span>
-          <em class="nav__en">{item.en}</em>
         </a>
       ))}
     </nav>
 
-    <div class:list={['weather', { 'weather--night': night }]}>
-      <span class="weather__icon" aria-hidden="true"></span>
-      <span class="weather__text">{weather.label} <b>{weather.temp}</b></span>
+    <div class="weather">
+      <a data-weather hidden href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" title="天气数据来自 Open-Meteo"></a>
       <time class="weather__time" data-clock>--:--</time>
     </div>
   </div>
 </header>
+
+<script>
+  const weather = document.querySelector<HTMLAnchorElement>('[data-weather]')!;
+  const conditions: Record<number, string> = {
+    0: '晴', 1: '晴间多云', 2: '多云', 3: '阴', 45: '雾', 48: '雾凇',
+    51: '毛毛雨', 53: '毛毛雨', 55: '毛毛雨', 56: '冻雨', 57: '冻雨',
+    61: '小雨', 63: '中雨', 65: '大雨', 66: '冻雨', 67: '冻雨',
+    71: '小雪', 73: '中雪', 75: '大雪', 77: '雪粒', 80: '阵雨', 81: '阵雨',
+    82: '强阵雨', 85: '阵雪', 86: '强阵雪', 95: '雷雨', 96: '冰雹', 99: '冰雹',
+  };
+  let nextUpdate = 0;
+  async function refresh() {
+    if (document.hidden || Date.now() < nextUpdate) return;
+    nextUpdate = Date.now() + 900000;
+    try {
+      const response = await fetch('https://api.open-meteo.com/v1/forecast?latitude=32.13&longitude=114.07&current=temperature_2m,weather_code,is_day', {
+        signal: AbortSignal.timeout(8000), referrerPolicy: 'no-referrer',
+      });
+      if (!response.ok) throw new Error('Weather unavailable');
+      const { current } = await response.json();
+      const label = conditions[current.weather_code];
+      if (!label || !Number.isFinite(current.temperature_2m)) throw new Error('Invalid weather');
+      const code = current.weather_code;
+      const symbol = code < 2 ? (current.is_day ? '☀' : '☾') : code < 51 ? '☁' : code >= 95 ? 'ϟ' : (code >= 71 && code <= 77) || code >= 85 ? '❄' : '☂';
+      weather.textContent = [symbol, label, Math.round(current.temperature_2m) + '°C'].join(' ');
+      weather.hidden = false;
+    } catch {
+      weather.hidden = true;
+      nextUpdate = Date.now() + 60000;
+    }
+  }
+  refresh();
+  setInterval(refresh, 60000);
+  document.addEventListener('visibilitychange', refresh);
+</script>

@@ -4,15 +4,15 @@ import { render } from 'astro:content';
 import { formatDate, getDiarySlug, getDiaryUrl, getPublishedDiaries } from '../../lib/diary';
 
 export async function getStaticPaths() {
-  const groups = await Promise.all([getPublishedDiaries(), getPublishedDiaries('tech')]);
-  return groups.flatMap(entries => entries.map((diary, i) => ({
-    params: { section: diary.collection, slug: getDiarySlug(diary) },
+  const entries = await getPublishedDiaries();
+  return entries.map((diary, i) => ({
+    params: { section: 'tech', slug: getDiarySlug(diary) },
     props: { diary, previous: entries[i + 1], next: entries[i - 1] },
-  })));
+  }));
 }
 
 const { diary, previous, next } = Astro.props;
-const sectionTitle = diary.collection === 'tech' ? '这是啥？' : '日日不记';
+const sectionTitle = '这是啥？';
 const { Content } = await render(diary);
 ---
 

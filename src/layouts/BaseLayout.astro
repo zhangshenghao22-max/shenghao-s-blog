@@ -21,7 +21,7 @@ const ogImage = new URL('/images/og-cover.jpg', origin).toString();
 const pathname = Astro.url.pathname;
 const theme = pathname.startsWith('/memories')
   ? 'theme-gold'
-  : pathname.startsWith('/diary') || pathname.startsWith('/404')
+  : pathname.startsWith('/404')
     ? 'theme-night'
     : 'theme-day';
 ---

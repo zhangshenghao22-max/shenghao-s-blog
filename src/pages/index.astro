@@ -1,17 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getDiaryUrl, getPublishedDiaries } from '../lib/diary';
 import { getPublishedMemories } from '../lib/memories';
 
-const diaries = await getPublishedDiaries();
 const memories = await getPublishedMemories();
-const latestDiary = diaries[0];
 const latestMemory = memories[0];
 
 const shortDate = (date: Date) => date.toISOString().slice(0, 10).replaceAll('-', '.');
-const latestLogDate = latestDiary ? shortDate(latestDiary.data.pubDate) : 'NO RECORD';
 const latestMemoDate = latestMemory ? shortDate(latestMemory.data.date) : 'NO RECORD';
-const logCount = String(diaries.length).padStart(2, '0');
 const memoCount = String(memories.length).padStart(2, '0');
 ---
 
@@ -48,14 +43,6 @@ const memoCount = String(memories.length).padStart(2, '0');
         <span class="portal__arrow" aria-hidden="true">→</span>
       </a>
 
-      <a class="portal reveal" href="/diary/">
-        <span class="portal__icon" aria-hidden="true">
-          <svg viewBox="0 0 48 48"><path d="M12 7h20l5 5v29H12z" /><path d="M18 17h14M18 23h14M18 29h9" /></svg>
-        </span>
-        <b>日日不记</b>
-        <span class="portal__arrow" aria-hidden="true">→</span>
-      </a>
-
       <a class="portal reveal" href="/tech/">
         <span class="portal__icon" aria-hidden="true">
           <svg viewBox="0 0 48 48"><path d="M16 14 6 24l10 10m16-20 10 10-10 10M28 8l-8 32" /></svg>
@@ -65,41 +52,6 @@ const memoCount = String(memories.length).padStart(2, '0');
       </a>
     </nav>
   </section>
-
-  {latestDiary && (
-    <section class="scene-section" aria-labelledby="latest-title">
-      <header class="section-head reveal">
-        <div>
-          <h2 id="latest-title">最近写下</h2>
-        </div>
-        <span class="section-head__line" aria-hidden="true"></span>
-        <span class="section-head__meta">{logCount}</span>
-      </header>
-
-        <article class="log-panel reveal">
-          <div class="log-panel__media">
-            {latestDiary.data.cover ? (
-              <img src={latestDiary.data.cover} alt={latestDiary.data.coverAlt ?? ''} loading="lazy" />
-            ) : (
-              <span class="log-panel__blank" aria-hidden="true"><b>日记</b></span>
-            )}
-          </div>
-          <div class="log-panel__body">
-            <div class="log-panel__meta">
-              <time datetime={latestDiary.data.pubDate.toISOString()}>{latestLogDate}</time>
-            </div>
-            <h3><a href={getDiaryUrl(latestDiary)}>{latestDiary.data.title}</a></h3>
-            <p>{latestDiary.data.description}</p>
-            <div class="log-panel__foot">
-              <div class="tags">
-                {latestDiary.data.tags.map((tag) => <span>{tag}</span>)}
-              </div>
-              <a class="link-arrow" href={getDiaryUrl(latestDiary)}>阅读全文 <span aria-hidden="true">→</span></a>
-            </div>
-          </div>
-        </article>
-    </section>
-  )}
 
   {latestMemory && (
     <section class="scene-section" aria-labelledby="memory-title">

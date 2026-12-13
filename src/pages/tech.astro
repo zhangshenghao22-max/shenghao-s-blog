@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
 import { getPublishedDiaries } from '../lib/diary';
-const posts = await getPublishedDiaries('tech');
+const posts = await getPublishedDiaries();
 const count = posts.filter(post => post.data.album === '大学竞赛作品').length;
 ---
 

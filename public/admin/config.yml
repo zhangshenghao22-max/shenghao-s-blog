@@ -12,27 +12,6 @@ locale: zh_Hans
 media_folder: public/memories/assets
 public_folder: /memories/assets
 collections:
-  - name: diary
-    label: 日日不记
-    label_singular: 日记
-    folder: src/content/diary
-    create: true
-    delete: true
-    extension: md
-    format: frontmatter
-    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
-    identifier_field: title
-    editor:
-      preview: false
-    fields:
-      - { label: 标题, name: title, widget: string }
-      - { label: 摘要, name: description, widget: text }
-      - { label: 日期, name: pubDate, widget: datetime, date_format: YYYY-MM-DD, time_format: false, format: YYYY-MM-DD }
-      - { label: 封面图, name: cover, widget: image, required: false }
-      - { label: 封面说明, name: coverAlt, widget: string, required: false }
-      - { label: 标签, name: tags, widget: list, required: false, default: [] }
-      - { label: 草稿, name: draft, widget: boolean, required: false, default: false }
-      - { label: 正文, name: body, widget: markdown }
   - name: tech
     label: 这是啥？
     label_singular: 技术文章

@@ -33,8 +33,29 @@ collections:
       - { label: 标签, name: tags, widget: list, required: false, default: [] }
       - { label: 草稿, name: draft, widget: boolean, required: false, default: false }
       - { label: 正文, name: body, widget: markdown }
+  - name: tech
+    label: 这是啥？
+    label_singular: 技术文章
+    folder: src/content/tech
+    create: true
+    delete: true
+    extension: md
+    format: frontmatter
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    identifier_field: title
+    editor:
+      preview: false
+    fields:
+      - { label: 标题, name: title, widget: string }
+      - { label: 摘要, name: description, widget: text }
+      - { label: 日期, name: pubDate, widget: date, format: YYYY-MM-DD }
+      - { label: 封面图, name: cover, widget: image, required: false }
+      - { label: 封面说明, name: coverAlt, widget: string, required: false }
+      - { label: 标签, name: tags, widget: list, required: false, default: [] }
+      - { label: 草稿, name: draft, widget: boolean, required: false, default: false }
+      - { label: 正文, name: body, widget: markdown }
   - name: memories
-    label: 记忆
+    label: 躺尸的生活
     label_singular: 记忆
     folder: src/content/memories
     create: true

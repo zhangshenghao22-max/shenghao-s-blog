@@ -1,9 +1,10 @@
 ---
 const navItems = [
   { href: '/', label: '首页' },
-  { href: '/about/', label: '档案' },
-  { href: '/memories/', label: '记忆' },
-  { href: '/diary/', label: '日志' },
+  { href: '/about/', label: '纳尼？' },
+  { href: '/memories/', label: '躺尸的生活' },
+  { href: '/diary/', label: '日日不记' },
+  { href: '/tech/', label: '这是啥？' },
 ];
 const pathname = Astro.url.pathname;
 const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href));
@@ -12,10 +13,10 @@ const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname.s
 <header class="site-header">
   <a class="skip-link" href="#content">跳到正文</a>
   <div class="site-header__inner">
-    <a class="brand" href="/" aria-label="清夏玖的个人网站首页">
-      <span class="brand__mark" aria-hidden="true"><span>清</span></span>
+    <a class="brand" href="/" aria-label="早上好的个人网站首页">
+      <span class="brand__mark" aria-hidden="true"><span>早</span></span>
       <span class="brand__name">
-        <b>清夏玖</b>
+        <b>早上好</b>
       </span>
     </a>
 

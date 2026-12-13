@@ -10,8 +10,8 @@ interface Props {
   pageClass?: string;
 }
 
-const siteName = '清夏玖的个人网站';
-const defaultDescription = '清夏玖的个人网站。夏天、海风，和一些不想忘记的事。';
+const siteName = '早上好的个人网站';
+const defaultDescription = '早上好的个人网站。';
 const { title, description = defaultDescription, pageClass = '' } = Astro.props;
 const pageTitle = title ? `${title} · ${siteName}` : siteName;
 const origin = Astro.site?.origin ?? 'https://www.zhangshenghao.com';

@@ -3,11 +3,11 @@ import { getDiaryUrl, getPublishedDiaries } from '../lib/diary';
 
 export const GET: APIRoute = async ({ site }) => {
   const origin = site?.origin ?? 'https://www.zhangshenghao.com';
-  const diaries = await getPublishedDiaries();
-  const pages = ['/', '/about/', '/memories/', '/diary/'];
+  const articles = [...await getPublishedDiaries(), ...await getPublishedDiaries('tech')];
+  const pages = ['/', '/about/', '/memories/', '/diary/', '/tech/'];
   const urls: { loc: string; lastmod?: string }[] = [
     ...pages.map((path) => ({ loc: new URL(path, origin).toString() })),
-    ...diaries.map((entry) => ({
+    ...articles.map((entry) => ({
       loc: new URL(getDiaryUrl(entry), origin).toString(),
       lastmod: entry.data.pubDate.toISOString(),
     })),

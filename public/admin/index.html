@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex" />
-    <link rel="cms-config-url" type="text/yaml" href="/admin/config.yml?v=20261213-2" />
+    <link rel="cms-config-url" type="text/yaml" href="/admin/config.yml?v=20261213-3" />
     <meta name="theme-color" content="#071c2c" />
     <title>早上好 · 海边邮局</title>
     <link rel="icon" href="/favicon.svg" />
@@ -17,6 +17,22 @@
         background: #071c2c url("/images/summer/hero.jpg") center / cover no-repeat fixed;
       }
       #nc-root { margin: 0; padding: 0; }
+      #nc-root span:has(> button[class*='-FileWidgetButton-']) {
+        display: block;
+        padding: 14px 8px 2px;
+        text-align: center;
+        border: 1px dashed #829bac;
+        border-radius: 6px;
+        background: #f5f9fc;
+      }
+      #nc-root span:has(> button[class*='-FileWidgetButton-'])::before {
+        content: '拖入一张图片';
+        display: block;
+        margin-bottom: 10px;
+        color: #35546b;
+        font-size: 14px;
+      }
+      #nc-root span[data-dragging] { outline: 2px solid #008f85; }
       /* Decap 3.12: target component labels, not generated style hashes. */
       #nc-root:has([class*='ToolbarSectionMain']) header[class*='AppHeader'] { display: none; }
       #nc-root [class*='ToolbarSubSectionFirst'] [class*='-ToolbarButton-'] {
@@ -50,6 +66,7 @@
       window.CMS_MANUAL_INIT = true;
     </script>
     <script src="https://unpkg.com/decap-cms@3.12.2/dist/decap-cms.js"></script>
+    <script src="./image-drop.js" defer></script>
     <script>
       // Older cached collection configs still request the removed date widget.
       const datetime = CMS.getWidget('datetime');

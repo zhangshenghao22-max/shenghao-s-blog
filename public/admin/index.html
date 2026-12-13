@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex" />
+    <link rel="cms-config-url" type="text/yaml" href="/admin/config.yml?v=20261213-2" />
     <meta name="theme-color" content="#071c2c" />
     <title>早上好 · 海边邮局</title>
     <link rel="icon" href="/favicon.svg" />
@@ -50,6 +51,11 @@
     </script>
     <script src="https://unpkg.com/decap-cms@3.12.2/dist/decap-cms.js"></script>
     <script>
+      // Older cached collection configs still request the removed date widget.
+      const datetime = CMS.getWidget('datetime');
+      if (datetime?.control) {
+        CMS.registerWidget('date', datetime.control, datetime.preview);
+      }
       CMS.init({
         config: {
           load_config_file: true,

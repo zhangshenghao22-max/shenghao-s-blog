@@ -111,37 +111,23 @@ const steamSearchUrl = `https://steamcommunity.com/search/users/#text=${steamFri
   description="早上好的个人资料、番剧和游戏。"
   pageClass="about-page"
 >
-  <section class="page-head section-shell reveal">
-    <h1>纳尼？</h1>
-  </section>
-
-  <section class="profile-grid section-shell section-space" aria-label="个人资料">
-    <article class="profile-name reveal">
-      <span class="profile-name__sun" aria-hidden="true"></span>
-      <span class="profile-name__wave" aria-hidden="true"></span>
+  <section class="intro section-shell" aria-labelledby="intro-title">
+    <div class="identity reveal">
+      <h1 id="intro-title">纳尼？</h1>
       <h2>早上好</h2>
-      <dl><div><dt>年龄</dt><dd>20岁</dd></div><div><dt>身份</dt><dd>工科生</dd></div></dl>
-      <span class="profile-name__stamp" aria-hidden="true">20</span>
-    </article>
-    <a class="steam-card reveal" href={steamSearchUrl} target="_blank" rel="noopener noreferrer" aria-label={`在 Steam 搜索好友代码 ${steamFriendCode}`}>
-      <span class="steam-card__label">Steam 好友代码</span>
-      <strong>{steamFriendCode}</strong>
-      <span class="text-link">一起玩 <span aria-hidden="true">↗</span></span>
-      <span class="steam-card__perf" aria-hidden="true"></span>
-    </a>
-    <article class="motto-card reveal">
-      <span class="motto-card__tape" aria-hidden="true"></span>
+      <p>20岁　·　工科生</p>
       <blockquote>不试试怎么知道。</blockquote>
-    </article>
-    <article class="mbti-card reveal">
-      <h2>ISTP / 演奏家</h2>
-      <small>
-        在
-        <a href="https://www.16personalities.com" target="_blank" rel="noopener noreferrer">16personalities</a>
-        了解更多关于
-        <a href="https://www.16personalities.com/istp-personality" target="_blank" rel="noopener noreferrer">演奏家</a>
-      </small>
-    </article>
+    </div>
+    <div class="details reveal">
+      <div>
+        <h2>ISTP / 演奏家</h2>
+        <p>在 <a href="https://www.16personalities.com" target="_blank" rel="noopener noreferrer">16personalities</a> 了解更多关于<a href="https://www.16personalities.com/istp-personality" target="_blank" rel="noopener noreferrer">演奏家</a></p>
+      </div>
+      <a class="steam" href={steamSearchUrl} target="_blank" rel="noopener noreferrer">
+        <span>Steam 好友代码</span>
+        <strong>{steamFriendCode} <span aria-hidden="true">↗</span></strong>
+      </a>
+    </div>
   </section>
 
   {[
@@ -164,6 +150,46 @@ const steamSearchUrl = `https://steamcommunity.com/search/users/#text=${steamFri
     </section>
   ))}
 </BaseLayout>
+
+<style>
+  .intro {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    align-items: center;
+    gap: 48px;
+    padding-top: calc(var(--header-h) + 80px);
+    padding-bottom: 32px;
+    color: white;
+    text-shadow: 0 2px 8px #00233d99;
+  }
+  .intro :is(h1, h2, p, blockquote), .scrapbook h2 { margin: 0; letter-spacing: 0; }
+  .identity h1 { font: 400 20px/1.5 var(--font-display); color: var(--sun); }
+  .identity h2 { margin: 14px 0 18px; font: 400 76px/1.1 var(--font-display); }
+  .identity p { font-size: 17px; }
+  .identity blockquote { margin-top: 28px; font: italic 24px/1.5 var(--font-display); }
+  .details { display: grid; gap: 36px; padding-top: 38px; }
+  .details h2, .steam strong { font: 400 25px/1.4 var(--font-display); }
+  .details p, .steam > span { font-size: 14px; line-height: 1.8; }
+  .details p { margin-top: 6px; }
+  .details p a, .steam strong span { color: var(--sun); }
+  .details a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .steam { display: grid; gap: 4px; justify-self: start; }
+  .steam strong { font-family: var(--font-en); font-variant-numeric: tabular-nums; }
+  .scrapbook .shelf { padding-inline: 0; }
+  .scrapbook .shelf-item { border: 0; padding: 0; border-radius: 0; overflow: visible; }
+  .scrapbook .shelf-item strong { padding: 10px 0 0; line-height: 1.5; }
+  .scrapbook .shelf--anime .shelf-item:not(:hover):not(:focus-visible) { transform: none; }
+  .scrapbook .sleeve { border-radius: 4px; }
+  .scrapbook .section-heading { margin-bottom: 16px; border: 0; }
+  @media (max-width: 740px) {
+    .intro { grid-template-columns: 1fr; gap: 32px; padding-block: calc(var(--header-h) + 38px) 0; }
+    .identity h2 { font-size: 52px; margin-block: 8px 12px; }
+    .identity blockquote { margin-top: 16px; font-size: 21px; }
+    .details { gap: 22px; padding-top: 0; }
+    .details h2, .steam strong { font-size: 21px; }
+    .details p { font-size: 13px; }
+  }
+</style>
 
 <script>
   for (const image of document.querySelectorAll<HTMLImageElement>('.sleeve img')) {

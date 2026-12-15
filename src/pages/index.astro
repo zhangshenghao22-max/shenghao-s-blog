@@ -69,7 +69,6 @@ const memoCount = String(memories.length).padStart(2, '0');
             alt={latestMemory.data.coverAlt ?? latestMemory.data.title}
             loading="lazy"
           />
-          <span class="memory-banner__shade" aria-hidden="true"></span>
           <div class="memory-banner__copy">
             <span class="tag">{latestMemoDate}</span>
             <h3>{latestMemory.data.title}</h3>

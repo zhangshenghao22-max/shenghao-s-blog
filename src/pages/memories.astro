@@ -17,11 +17,11 @@ function galleryItems({ items, cover, coverAlt, title }: Memory['data']): Memory
     {memories.map((memory) => <section class="memory-group section-space">
       <header class="memory-group__heading reveal">
         <span class="memory-group__date hand">{formatMemoryDate(memory.data.date)}</span>
-        <h2>{memory.data.title}</h2>
-        <p>{memory.data.description}</p>
+        {memory.data.title && <h2>{memory.data.title}</h2>}
+        {memory.data.description && <p>{memory.data.description}</p>}
       </header>
       <div class="memory-wall">{galleryItems(memory.data).map((item, index) => <figure class:list={["memory-item", "reveal", { 'memory-item--wide': index === 0 }]}>
-        {item.type === 'image' ? <a href={item.src} data-lightbox><img src={item.src} alt={item.alt ?? memory.data.title} loading="lazy" /></a> : <video src={item.src} poster={item.poster} controls playsinline preload="metadata" aria-label={item.alt ?? item.caption ?? memory.data.title}></video>}
+        {item.type === 'image' ? <a href={item.src} data-lightbox><img src={item.src} alt={item.alt || item.caption || memory.data.title || '生活照片'} loading="lazy" /></a> : <video src={item.src} poster={item.poster} controls playsinline preload="metadata" aria-label={item.alt || item.caption || memory.data.title || '生活视频'}></video>}
         {item.caption && <figcaption class="hand">{item.caption}</figcaption>}
         <span class="memory-item__tape" aria-hidden="true"></span>
       </figure>)}</div>

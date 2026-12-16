@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex" />
-    <link rel="cms-config-url" type="text/yaml" href="/admin/config.yml?v=20261213-4" />
+    <link rel="cms-config-url" type="text/yaml" href="/admin/config.yml?v=20261216-1" />
     <meta name="theme-color" content="#071c2c" />
     <title>早上好 · 海边邮局</title>
     <link rel="icon" href="/favicon.svg" />
@@ -53,6 +53,7 @@
         #nc-root [class*='ToolbarContainer']:has([class*='ToolbarSectionMain']) { width: 100%; }
       }
       @media (max-width: 650px) {
+        .Toastify .Toastify__toast-container--top-right { top: auto; bottom: 0; }
         #nc-root [class*='ToolbarSectionBackLink'] { flex: 0 0 48px; min-width: 0; overflow: hidden; }
         #nc-root [class*='ToolbarSectionBackLink'] a { white-space: nowrap; min-width: 44px; }
         #nc-root [class*='ToolbarSectionMain'] > :last-child:not(:first-child) { display: none; }
@@ -73,6 +74,29 @@
       if (datetime?.control) {
         CMS.registerWidget('date', datetime.control, datetime.preview);
       }
+      CMS.registerEventListener({
+        name: 'preSave',
+        handler: ({ entry }) => {
+          const collection = entry.get('collection');
+          if (collection !== 'tech' && collection !== 'memories') return;
+          const data = entry.get('data');
+          const title = data.get('title')?.trim();
+          const description = data.get('description')?.trim();
+          const hasPhoto = data.get('cover')?.trim() || data.get('items')?.some(
+            item => item.get('type') === 'image' && item.get('src')?.trim()
+          );
+          if (!title && !description && !hasPhoto) {
+            throw new Error(collection === 'tech'
+              ? '标题、封面图、摘要至少填一项。'
+              : '标题、照片、介绍至少填一项。');
+          }
+          const dateField = collection === 'tech' ? 'pubDate' : 'date';
+          // Decap needs a non-empty identifier before it can generate a unique slug.
+          return data
+            .set('fileKey', title || (hasPhoto ? 'photo' : 'note'))
+            .set(dateField, data.get(dateField) || new Date().toLocaleDateString('sv-SE'));
+        },
+      });
       CMS.init({
         config: {
           load_config_file: true,

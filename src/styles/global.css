@@ -185,6 +185,7 @@ body:not(.home-page) .site-header, html.is-scrolled .site-header { background: r
 }
 .memory-banner img { margin: auto; max-height: 64svh; object-fit: contain; }
 .memory-banner__copy { overflow-wrap: anywhere; text-shadow: 0 2px 10px rgba(0, 20, 36, .7); }
+.memory-banner__copy:only-child { grid-column: 1 / -1; }
 .memory-banner:is(:hover, :focus-visible) h3 { color: var(--sun); }
 .tag { display: inline-flex; padding: 4px 9px; border: 1px solid rgba(255, 255, 255, .45); font: 600 8px var(--font-en); letter-spacing: .2em; color: rgba(255, 255, 255, .8); }
 .memory-banner__copy h3 { margin-top: 14px; font-size: clamp(34px, 4.6vw, 58px); line-height: 1.2; }

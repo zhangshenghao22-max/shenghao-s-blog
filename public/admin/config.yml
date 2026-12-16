@@ -20,20 +20,22 @@ collections:
     delete: true
     extension: md
     format: frontmatter
-    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
-    identifier_field: title
+    slug: "{{fields.pubDate}}-{{slug}}"
+    identifier_field: fileKey
+    summary: "{{fields.pubDate}} {{title}} {{description | truncate(24)}}"
     editor:
       preview: false
     fields:
       - { label: 专辑, name: album, widget: select, options: [大学竞赛作品], required: false }
-      - { label: 标题, name: title, widget: string }
-      - { label: 摘要, name: description, widget: text }
-      - { label: 日期, name: pubDate, widget: datetime, date_format: YYYY-MM-DD, time_format: false, format: YYYY-MM-DD }
+      - { name: fileKey, widget: hidden, required: false }
+      - { label: 标题, name: title, widget: string, required: false, hint: "标题、封面图、摘要至少填一项。" }
+      - { label: 摘要, name: description, widget: text, required: false }
+      - { label: 日期, name: pubDate, widget: datetime, required: false, date_format: YYYY-MM-DD, time_format: false, format: YYYY-MM-DD }
       - { label: 封面图, name: cover, widget: image, required: false }
       - { label: 封面说明, name: coverAlt, widget: string, required: false }
       - { label: 标签, name: tags, widget: list, required: false, default: [] }
       - { label: 草稿, name: draft, widget: boolean, required: false, default: false }
-      - { label: 正文, name: body, widget: markdown }
+      - { label: 正文, name: body, widget: markdown, required: false }
   - name: memories
     label: 躺尸的生活
     label_singular: 记忆
@@ -42,22 +44,25 @@ collections:
     delete: true
     extension: md
     format: frontmatter
-    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
-    identifier_field: title
+    slug: "{{fields.date}}-{{slug}}"
+    identifier_field: fileKey
+    summary: "{{fields.date}} {{title}} {{description | truncate(24)}}"
     editor:
       preview: false
     fields:
-      - { label: 标题, name: title, widget: string }
-      - { label: 日期, name: date, widget: datetime, date_format: YYYY-MM-DD, time_format: false, format: YYYY-MM-DD }
-      - { label: 介绍, name: description, widget: text }
+      - { name: fileKey, widget: hidden, required: false }
+      - { label: 标题, name: title, widget: string, required: false, hint: "标题、照片、介绍至少填一项。封面图也算照片。" }
+      - { label: 日期, name: date, widget: datetime, required: false, date_format: YYYY-MM-DD, time_format: false, format: YYYY-MM-DD }
+      - { label: 介绍, name: description, widget: text, required: false }
       - { label: 封面图, name: cover, widget: image, required: false }
       - { label: 封面说明, name: coverAlt, widget: string, required: false }
       - label: 照片和视频
         name: items
         widget: list
+        default: []
         required: false
         fields:
-          - { label: 类型, name: type, widget: select, options: [{ label: 图片, value: image }, { label: 视频, value: video }] }
+          - { label: 类型, name: type, widget: select, default: image, options: [{ label: 图片, value: image }, { label: 视频, value: video }] }
           - { label: 文件或视频地址, name: src, widget: file, choose_url: true }
           - { label: 视频封面, name: poster, widget: image, required: false }
           - { label: 图片或视频说明, name: alt, widget: string, required: false }

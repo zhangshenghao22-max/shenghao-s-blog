@@ -2,6 +2,10 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 
 export type Diary = CollectionEntry<'tech'>;
 
+export function getDiaryLabel({ data }: Diary) {
+  return data.title || data.coverAlt || formatDate(data.pubDate);
+}
+
 export function getDiarySlug(entry: Diary) {
   return entry.id.replace(/\.(md|mdx)$/i, '').replace(/\/index$/i, '');
 }

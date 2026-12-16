@@ -1,17 +1,17 @@
 ---
 import type { Diary } from '../lib/diary';
-import { formatDate, getDiaryUrl } from '../lib/diary';
+import { formatDate, getDiaryLabel, getDiaryUrl } from '../lib/diary';
 
 interface Props { diary: Diary; featured?: boolean }
 const { diary, featured = false } = Astro.props;
 const { title, pubDate, cover, coverAlt, description } = diary.data;
 ---
 
-<a class:list={["diary-card", { "diary-card--featured": featured }]} href={getDiaryUrl(diary)} aria-label={`阅读《${title}》`}>
-  {cover && <span class="diary-card__media"><img src={cover} alt={coverAlt ?? ''} loading={featured ? 'eager' : 'lazy'} /></span>}
+<a class:list={["diary-card", { "diary-card--featured": featured }]} href={getDiaryUrl(diary)} aria-label={`阅读《${title || description || getDiaryLabel(diary)}》`}>
+  {cover && <span class="diary-card__media"><img src={cover} alt={coverAlt || title} loading={featured ? 'eager' : 'lazy'} /></span>}
   <div class="diary-card__body">
     <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
-    <h2>{title} <span aria-hidden="true">→</span></h2>
-    <p>{description}</p>
+    {title && <h2>{title} <span aria-hidden="true">→</span></h2>}
+    {description && <p>{description}</p>}
   </div>
 </a>
